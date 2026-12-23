@@ -7,7 +7,7 @@ COPY tsconfig.json ./
 COPY src/ ./src/
 RUN npm run build
 
-FROM node:24-alpine AS runtime
+FROM node:14-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000
 COPY --from=build --chown=1000:1000 /app/dist/ ./dist/
