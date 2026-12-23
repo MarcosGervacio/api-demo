@@ -1,0 +1,20 @@
+name: CI api-demo
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: MarcosGervacio/ci-central/.github/workflows/ci.yml@main
+    with:
+      image_name: api-demo
+      simular_despliegue: true
